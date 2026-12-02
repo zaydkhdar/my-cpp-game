@@ -3,6 +3,7 @@ package com.example.cppgame
 import android.app.Activity
 import android.os.Bundle
 import android.widget.TextView
+import android.widget.LinearLayout
 import android.graphics.Color
 import android.graphics.Typeface
 
@@ -10,22 +11,23 @@ class MainActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(Color.BLACK)
+            setPadding(40, 40, 40, 40)
+        }
+
         val textView = TextView(this).apply {
             setTextColor(Color.GREEN)
-            setBackgroundColor(Color.BLACK)
             typeface = Typeface.MONOSPACE
-            textSize = 16f
-            setPadding(40, 40, 40, 40)
-            text = "Booting C++ Engine...\n\n" + getGameString()
+            textSize = 18f
+            text = "NETRUNNER OS v1.0\n\n"
+            text += "SYSTEM ONLINE.\n"
+            text += "C++ Engine disconnected for debugging.\n"
+            text += "UI is working."
         }
-        setContentView(textView)
-    }
 
-    external fun getGameString(): String
-
-    companion object {
-        init {
-            System.loadLibrary("game-lib")
-        }
+        layout.addView(textView)
+        setContentView(layout)
     }
 }
